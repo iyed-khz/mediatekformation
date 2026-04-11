@@ -1,0 +1,52 @@
+{% extends "baseadmin.html.twig" %}
+{% block body %}
+    <h1 class="mb-5">Gestion des catégories</h1>
+    
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">
+            {{ message }}
+        </div>
+        {% endfor %}
+        
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+            {% endfor %}
+            
+            <h2 class="mb-3">Ajouter une catégorie</h2>
+            
+            {{ form_start(form) }}
+                <div class="mb-3">
+                    {{ form_row(form.name) }}
+                </div>
+                {{ form_row(form.submit) }}
+            {{ form_end(form) }}
+            
+            <hr class="my-4">
+            
+            <h2>Liste des catégories</h2>
+            
+            <table class="table table-striped">
+                   <thead>
+                    <tr>
+                        <th scope="col">Catégorie</th>
+                        <th class="text-center" scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for categorie in categories %}
+                        <tr>
+                            <td>{{ categorie.name }}</td>
+                            <td class="text-center">
+                                <a href="{{ path('admin.categories.suppr', {id:categorie.id}) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Etes-vous sûr de vouloir supprimer cette catégorie ?')">
+                                    Supprimer
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endblock %}

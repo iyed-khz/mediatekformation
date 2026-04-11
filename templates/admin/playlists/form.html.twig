@@ -1,0 +1,28 @@
+{# empty Twig template #}
+{% extends "baseadmin.html.twig" %}
+{% block body %}
+    <h2 class="text-info mt-3 mb-3">
+        {% if playlist.id %}
+            Modifier la playlist
+        {% else %}
+            Ajouter une playlist
+        {% endif %}
+    </h2>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control" name="name"
+                   value="{{ playlist.name }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="description"
+                      rows="5">{{ playlist.description }}</textarea>
+        </div>
+
+        <a href="{{ path('admin.playlists') }}" class="btn btn-secondary">Annuler</a>
+        <button type="submit" class="btn btn-success">Enregistrer</button>
+    </form>
+{% endblock %}

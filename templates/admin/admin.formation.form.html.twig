@@ -1,0 +1,27 @@
+{% extends "baseadmin.html.twig" %}
+{% block body %}
+    <h2 class="mb-5">{{ formation.id ? 'Modifier' : 'Ajouter' }} une formation</h2>
+    
+    {{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_row(form.title) }}
+    </div>
+    <div class="mb-3">
+        {{ form_row(form.description) }}
+    </div>
+    <div class="mb-3">
+        {{ form_row(form.videoId) }}
+    </div>
+    <div class="mb-3">
+        {{ form_row(form.playlist) }}
+    </div>
+    <div class="mb-3">
+        {{ form_row(form.categories) }}
+    </div>
+    <div class="mb-3">
+        {{ form_row(form.publishedAt) }}
+    </div>
+        {{ form_row(form.submit) }}
+    {{ form_end(form) }}
+{% endblock %}
+    

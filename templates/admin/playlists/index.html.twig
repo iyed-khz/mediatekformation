@@ -1,0 +1,46 @@
+{# empty Twig template #}
+{% extends "baseadmin.html.twig" %}
+{% block body %}
+    <h2 class="text-info mt-3 mb-3">Playlists</h2>
+    <a href="{{ path('admin.playlists.ajout') }}" class="btn btn-primary mb-3">
+        Ajouter une playlist
+    </a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>nom</th>
+                <th>nb formations</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for playlist in playlists %}
+                <tr>
+                    <td>{{ playlist.name }}</td>
+                    <td class="text-center">{{ playlist.formations|length }}</td>
+                    <td>
+                        <a href="{{ path('admin.playlists.modif', {id: playlist.id}) }}"
+                           class="btn btn-sm btn-warning">
+                            Modifier
+                        </a>
+                    </td>
+                    <td>
+                        {% if playlist.formations|length == 0 %}
+                            <a href="{{ path('admin.playlists.suppr', {id: playlist.id}) }}"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Supprimer cette playlist ?')">
+                                Supprimer
+                            </a>
+                        {% else %}
+                            <button class="btn btn-sm btn-secondary" disabled
+                                    title="Impossible : cette playlist contient des formations">
+                                Supprimer
+                            </button>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

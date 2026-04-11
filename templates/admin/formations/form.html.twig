@@ -1,0 +1,70 @@
+{# empty Twig template #}
+{% extends "baseadmin.html.twig" %}
+{% block body %}
+    <h2 class="text-info mt-3 mb-3">
+        {% if formation.id %}
+            Modifier la formation
+        {% else %}
+            Ajouter une formation
+        {% endif %}
+    </h2>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Titre</label>
+            <input type="text" class="form-control" name="title"
+                   value="{{ formation.title }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="description"
+                      rows="4">{{ formation.description }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Video ID (YouTube)</label>
+            <input type="text" class="form-control" name="videoId"
+                   value="{{ formation.videoId }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date de publication</label>
+            <input type="date" class="form-control" name="publishedAt"
+                   value="{{ formation.publishedAt ? formation.publishedAt|date('Y-m-d') : '' }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Playlist</label>
+            <select class="form-select" name="playlist">
+                <option value=""></option>
+                {% for playlist in playlists %}
+                    <option value="{{ playlist.id }}"
+                        {% if formation.playlist and formation.playlist.id == playlist.id %}
+                            selected
+                        {% endif %}>
+                        {{ playlist.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Catégories</label><br>
+            {% for categorie in categories %}
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox"
+                           name="categories[]"
+                           value="{{ categorie.id }}"
+                           {% if formation.categories.contains(categorie) %}
+                               checked
+                           {% endif %}>
+                    <label class="form-check-label">{{ categorie.name }}</label>
+                </div>
+            {% endfor %}
+        </div>
+
+        <a href="{{ path('admin.formations') }}" class="btn btn-secondary">Annuler</a>
+        <button type="submit" class="btn btn-success">Enregistrer</button>
+    </form>
+{% endblock %}

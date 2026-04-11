@@ -1,0 +1,24 @@
+{% extends "baseadmin.html.twig" %}
+{% block body %}
+    <h2 class="mb-5">{{ playlist.id ? 'Modifier' : 'Ajouter' }} une playlist</h2>
+    
+    {{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_row(form.name) }}
+    </div>
+    <div class="mb-3">
+        {{ form_row(form.description) }}
+    </div>
+        {{ form_row(form.submit) }}
+    {{ form_end(form) }}
+    
+    {% if playlist.id %}
+        <hr class="my-4">
+        <h3>Formations de cette playlist : ({{ playlist.formations|length }} formations)</h3>
+        <ul>
+            {% for formation in playlist.formations %}
+                <li>{{ formation.title }}</li>
+                {% endfor %}
+        </ul>
+        {% endif %}
+    {% endblock %}
